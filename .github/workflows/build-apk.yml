@@ -36,6 +36,11 @@ jobs:
           gradle-version: 8.11.1
       - name: Extract project
         run: unzip -q YOUSEF-HEGAZY-FIREFOX-GeckoView-Project.zip -d project
+      - name: List published GeckoView versions
+        run: >-
+          curl --fail --show-error --location
+          https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview/maven-metadata.xml
+          | grep -o '<version>[^<]*</version>' | tail -20
       - name: Build debug APK
         working-directory: project/yousef-hegazy-firefox
         run: gradle --no-daemon assembleDebug
