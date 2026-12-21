@@ -1,0 +1,40 @@
+name: Build YOUSEF HEGAZY FIREFOX APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Android platform
+        run: "$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Extract project
+        run: unzip -q YOUSEF-HEGAZY-FIREFOX-GeckoView-Project.zip -d project
+      - name: Build debug APK
+        working-directory: project/yousef-hegazy-firefox
+        run: gradle --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yousef-hegazy-firefox-debug
+          path: project/yousef-hegazy-firefox/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
