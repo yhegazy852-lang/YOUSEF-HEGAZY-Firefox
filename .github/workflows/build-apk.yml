@@ -28,7 +28,7 @@ jobs:
           packages: platform-tools
       - name: Install Android platform
         run: >-
-          sdkmanager --sdk_root="$ANDROID_HOME"
+          sdkmanager --channel=3 --sdk_root="$ANDROID_HOME"
           "platforms;android-37"
           "build-tools;37.0.0"
       - uses: gradle/actions/setup-gradle@v4
